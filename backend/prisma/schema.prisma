@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Role {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  login        String     @unique
+  name         String
+  passwordHash String     @map("password_hash")
+  roleId       Int        @default(2) @map("role_id")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  role         Role       @relation(fields: [roleId], references: [id])
+  userCards    UserCard[]
+
+  @@map("users")
+}
+
+model Manhwa {
+  id           Int          @id @default(autoincrement())
+  titleRomaji  String       @map("title_romaji")
+  titleEnglish String?      @map("title_english")
+  description  String       @default("")
+  coverImage   String?      @map("cover_image")
+  genres       String[]     @default([])
+  averageScore Int?         @map("average_score")
+  episodes     Int?
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  collections  Collection[]
+
+  @@map("manhwa")
+}
+
+model Collection {
+  id          Int      @id @default(autoincrement())
+  manhwaId    Int      @map("manhwa_id")
+  title       String
+  description String   @default("")
+  releaseDate DateTime @map("release_date") @db.Date
+  cardsTotal  Int      @map("cards_total")
+  image       String?
+  manhwa      Manhwa   @relation(fields: [manhwaId], references: [id])
+  cards       Card[]
+
+  @@index([manhwaId])
+  @@map("collections")
+}
+
+model Card {
+  id           Int        @id @default(autoincrement())
+  collectionId Int        @map("collection_id")
+  number       Int
+  image        String
+  collection   Collection @relation(fields: [collectionId], references: [id])
+  userCards    UserCard[]
+
+  @@unique([collectionId, number])
+  @@map("cards")
+}
+
+model UserCard {
+  id     Int  @id @default(autoincrement())
+  userId Int  @map("user_id")
+  cardId Int  @map("card_id")
+  count  Int  @default(1)
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  card   Card @relation(fields: [cardId], references: [id])
+
+  @@unique([userId, cardId])
+  @@index([cardId])
+  @@map("user_cards")
+}
