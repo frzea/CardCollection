@@ -1,46 +1,80 @@
-import { randomUUID } from "node:crypto";
-import { Manhwa } from "../../../src/types/type.js";
-import { manhwa } from "../data/manhwa.js";
+import { prisma } from "../db/index.js";
+import type { Manhwa } from "../generated/prisma/client.js";
 import { HttpError } from "../lib/http-error.js";
+import { isPrismaError, RECORD_NOT_FOUND, UNIQUE_VIOLATION } from "../lib/prisma-error.js";
 import { CreateManhwaInput, UpdateManhwaInput } from "../schemas/manhwa.js";
 
-export function listManhwa(search?: string): Manhwa[] {
-  if (!search) return manhwa;
-  const query = search.toLocaleLowerCase();
-
-  return manhwa.filter((m) => {
-    const romaji = m.title.romaji.toLocaleLowerCase();
-    const english = m.title.english?.toLocaleLowerCase() ?? "";
-    return english.includes(query) || romaji.includes(query);
-  });
+// строка из базы → объект для приложения
+function toDto(row: Manhwa) {
+  return {
+    id: row.id,
+    title: { romaji: row.titleRomaji, english: row.titleEnglish },
+    description: row.description,
+    coverImage: { large: row.coverImage },
+    genres: row.genres,
+    averageScore: row.averageScore,
+    episodes: row.episodes,
+  };
 }
 
-export function getManhwa(id: string): Manhwa {
-  const row = manhwa.find((m) => m.id === id);
+// объект из запроса → колонки базы (только те поля, что пришли)
+function toColumns(data: UpdateManhwaInput) {
+  return {
+    titleRomaji: data.title?.romaji,
+    titleEnglish: data.title?.english,
+    description: data.description,
+    coverImage: data.coverImage?.large,
+    genres: data.genres,
+    averageScore: data.averageScore,
+    episodes: data.episodes,
+  };
+}
+
+export async function listManhwa(search?: string) {
+  const rows = await prisma.manhwa.findMany({
+    where: search
+      ? {
+          OR: [{ titleRomaji: { contains: search, mode: "insensitive" } }, { titleEnglish: { contains: search, mode: "insensitive" } }],
+        }
+      : undefined,
+    orderBy: { titleRomaji: "asc" },
+  });
+  return rows.map(toDto);
+}
+
+export async function getManhwa(id: number) {
+  const row = await prisma.manhwa.findUnique({ where: { id } });
   if (!row) throw new HttpError(404, "Not found manhwa!");
 
-  return row;
+  return toDto(row);
 }
 
-export function createManhwa(data: CreateManhwaInput): Manhwa {
-  if (manhwa.find((m) => m.title.romaji.toLocaleLowerCase() === data.title.romaji.toLocaleLowerCase()))
-    throw new HttpError(409, "This entry already exists!");
-
-  const created: Manhwa = { id: randomUUID(), ...data };
-
-  manhwa.push(created);
-  return created;
+export async function createManhwa(data: CreateManhwaInput) {
+  try {
+    const row = await prisma.manhwa.create({ data: { ...toColumns(data), titleRomaji: data.title.romaji } });
+    return toDto(row);
+  } catch (err) {
+    if (isPrismaError(err, UNIQUE_VIOLATION)) throw new HttpError(409, "Manhwa already exists");
+    throw err;
+  }
 }
 
-export function updsateManhwa(id: string, data: UpdateManhwaInput): Manhwa {
-  const row = getManhwa(id);
-  Object.assign(row, data);
-  return row;
+export async function updsateManhwa(id: number, data: UpdateManhwaInput) {
+  try {
+    const row = await prisma.manhwa.update({ where: { id }, data: toColumns(data) });
+    return toDto(row);
+  } catch (err) {
+    if (isPrismaError(err, RECORD_NOT_FOUND)) throw new HttpError(404, "Manhwa not found");
+    if (isPrismaError(err, UNIQUE_VIOLATION)) throw new HttpError(409, "Manhwa already exists");
+    throw err;
+  }
 }
 
-export function deleteManhwa(id: string): void {
-  const index = manhwa.findIndex((m) => m.id === id);
-  if (index === -1) throw new HttpError(404, "Not found manhwa!");
-
-  manhwa.splice(index, 1);
+export async function deleteManhwa(id: number) {
+  try {
+    await prisma.manhwa.delete({ where: { id } });
+  } catch (err) {
+    if (isPrismaError(err, RECORD_NOT_FOUND)) throw new HttpError(404, "Manhwa not found");
+    throw err;
+  }
 }

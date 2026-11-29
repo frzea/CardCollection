@@ -1,27 +1,31 @@
 import type { Request, Response } from "express";
+import { idParamSchema } from "../schemas/common.js";
 import { createManhwaSchema, listQuerySchema, manhwaBaseSchema } from "../schemas/manhwa.js";
 import * as manhwaService from "../services/manhwa.service.js";
 
-export function list(req: Request, res: Response) {
+export async function list(req: Request, res: Response) {
   const { search } = listQuerySchema.parse(req.query);
-  res.json(manhwaService.listManhwa(search));
+  res.json(await manhwaService.listManhwa(search));
 }
 
-export function getOne(req: Request<{ id: string }>, res: Response) {
-  res.json(manhwaService.getManhwa(req.params.id));
+export async function getOne(req: Request, res: Response) {
+  const { id } = idParamSchema.parse(req.params);
+  res.json(await manhwaService.getManhwa(id));
 }
 
-export function create(req: Request, res: Response) {
+export async function create(req: Request, res: Response) {
   const data = createManhwaSchema.parse(req.body);
-  res.json(manhwaService.createManhwa(data));
+  res.json(await manhwaService.createManhwa(data));
 }
 
-export function update(req: Request<{ id: string }>, res: Response) {
+export async function update(req: Request, res: Response) {
+  const { id } = idParamSchema.parse(req.params);
   const data = manhwaBaseSchema.parse(req.body);
-  res.json(manhwaService.updsateManhwa(req.params.id, data));
+  res.json(await manhwaService.updsateManhwa(id, data));
 }
 
-export function remuve(req: Request<{ id: string }>, res: Response) {
-  manhwaService.deleteManhwa(req.params.id);
+export async function remuve(req: Request, res: Response) {
+  const { id } = idParamSchema.parse(req.params);
+  await manhwaService.deleteManhwa(id);
   res.sendStatus(204);
 }
