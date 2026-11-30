@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { idParamSchema } from "../schemas/common.js";
-import { createManhwaSchema, listQuerySchema, manhwaBaseSchema } from "../schemas/manhwa.js";
+import { createManhwaSchema, listQuerySchema, updateManhwaSchema } from "../schemas/manhwa.js";
 import * as manhwaService from "../services/manhwa.service.js";
 
 export async function list(req: Request, res: Response) {
@@ -20,8 +20,8 @@ export async function create(req: Request, res: Response) {
 
 export async function update(req: Request, res: Response) {
   const { id } = idParamSchema.parse(req.params);
-  const data = manhwaBaseSchema.parse(req.body);
-  res.json(await manhwaService.updsateManhwa(id, data));
+  const data = updateManhwaSchema.parse(req.body);
+  res.json(await manhwaService.updateManhwa(id, data));
 }
 
 export async function remuve(req: Request, res: Response) {

@@ -59,7 +59,7 @@ export async function createManhwa(data: CreateManhwaInput) {
   }
 }
 
-export async function updsateManhwa(id: number, data: UpdateManhwaInput) {
+export async function updateManhwa(id: number, data: UpdateManhwaInput) {
   try {
     const row = await prisma.manhwa.update({ where: { id }, data: toColumns(data) });
     return toDto(row);
