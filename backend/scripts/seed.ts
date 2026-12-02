@@ -1,5 +1,6 @@
 import { prisma } from "../src/db/index.js";
 
+// ---------- 1. Роли: нужны всегда ----------
 const roles = [
   { id: 1, name: "admin" },
   { id: 2, name: "user" },
@@ -12,6 +13,63 @@ for (const role of roles) {
     create: role,
   });
 }
+console.log("Роли готовы");
 
-console.log("Роли созданы");
+// ---------- 2. Тестовые данные для разработки ----------
+
+// Пароль пока заглушка. Настоящие хэши появятся на шаге 7 (auth).
+const user = await prisma.user.upsert({
+  where: { login: "test" },
+  update: {},
+  create: { login: "test", name: "Test User", passwordHash: "not-a-real-hash" },
+});
+
+// Создаёт манхву + одну коллекцию + карточки. Если что-то уже есть, не дублирует.
+async function seedManhwa(title: string, collectionTitle: string, cardsTotal: number) {
+  let manhwa = await prisma.manhwa.findFirst({
+    where: { titleRomaji: { equals: title, mode: "insensitive" } },
+  });
+  if (!manhwa) manhwa = await prisma.manhwa.create({ data: { titleRomaji: title } });
+  const manhwaId = manhwa.id;
+
+  let collection = await prisma.collection.findFirst({
+    where: { manhwaId, title: collectionTitle },
+  });
+  if (!collection) {
+    collection = await prisma.collection.create({
+      data: { manhwaId, title: collectionTitle, releaseDate: new Date("2024-01-01"), cardsTotal },
+    });
+  }
+  const collectionId = collection.id;
+
+  // Карточки №1..cardsTotal. skipDuplicates = ON CONFLICT DO NOTHING
+  await prisma.card.createMany({
+    data: Array.from({ length: cardsTotal }, (_, i) => ({
+      collectionId,
+      number: i + 1,
+      image: `https://example.com/${manhwaId}-${i + 1}.png`,
+    })),
+    skipDuplicates: true,
+  });
+
+  return collectionId;
+}
+
+const soloLevelingId = await seedManhwa("Solo Leveling", "Season 1", 5);
+await seedManhwa("Tower of God", "Season 1", 3);
+
+// У пользователя test есть Solo Leveling №1 (1 шт.) и №2 (3 шт.)
+const owned = await prisma.card.findMany({
+  where: { collectionId: soloLevelingId, number: { in: [1, 2] } },
+});
+await prisma.userCard.createMany({
+  data: owned.map((card) => ({
+    userId: user.id,
+    cardId: card.id,
+    count: card.number === 2 ? 3 : 1,
+  })),
+  skipDuplicates: true,
+});
+
+console.log("Тестовые данные готовы");
 await prisma.$disconnect();
