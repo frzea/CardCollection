@@ -15,7 +15,7 @@ export async function getOne(req: Request, res: Response) {
 
 export async function create(req: Request, res: Response) {
   const data = createManhwaSchema.parse(req.body);
-  res.json(await manhwaService.createManhwa(data));
+  res.status(201).json(await manhwaService.createManhwa(data));
 }
 
 export async function update(req: Request, res: Response) {
@@ -24,7 +24,7 @@ export async function update(req: Request, res: Response) {
   res.json(await manhwaService.updateManhwa(id, data));
 }
 
-export async function remuve(req: Request, res: Response) {
+export async function remove(req: Request, res: Response) {
   const { id } = idParamSchema.parse(req.params);
   await manhwaService.deleteManhwa(id);
   res.sendStatus(204);

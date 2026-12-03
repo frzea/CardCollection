@@ -11,4 +11,4 @@ manhwaRouter.post("/", manhwaController.create);
 
 manhwaRouter.patch("/:id", manhwaController.update);
 
-manhwaRouter.delete("/:id", manhwaController.remuve);
+manhwaRouter.delete("/:id", manhwaController.remove);
