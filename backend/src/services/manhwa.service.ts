@@ -1,7 +1,7 @@
 import { prisma } from "../db/index.js";
 import type { Manhwa } from "../generated/prisma/client.js";
 import { HttpError } from "../lib/http-error.js";
-import { isPrismaError, RECORD_NOT_FOUND, UNIQUE_VIOLATION } from "../lib/prisma-error.js";
+import { FOREIGN_KEY_VIOLATION, isPrismaError, RECORD_NOT_FOUND, UNIQUE_VIOLATION } from "../lib/prisma-error.js";
 import { CreateManhwaInput, UpdateManhwaInput } from "../schemas/manhwa.js";
 
 // строка из базы → объект для приложения
@@ -75,6 +75,7 @@ export async function deleteManhwa(id: number) {
     await prisma.manhwa.delete({ where: { id } });
   } catch (err) {
     if (isPrismaError(err, RECORD_NOT_FOUND)) throw new HttpError(404, "Manhwa not found");
+    if (isPrismaError(err, FOREIGN_KEY_VIOLATION)) throw new HttpError(409, "Manhwa has collections");
     throw err;
   }
 }
