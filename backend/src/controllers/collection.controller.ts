@@ -24,7 +24,7 @@ export async function update(req: Request, res: Response) {
   res.json(await collectionService.updateCollections(id, data));
 }
 
-export async function revove(req: Request, res: Response) {
+export async function remove(req: Request, res: Response) {
   const { id } = idParamSchema.parse(req.params);
   await collectionService.daleteCollections(id);
   res.json(204);

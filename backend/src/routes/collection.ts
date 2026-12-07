@@ -11,4 +11,4 @@ collectionRouter.post("/", colectionController.create);
 
 collectionRouter.patch("/:id", colectionController.update);
 
-collectionRouter.delete("/:id", colectionController.revove);
+collectionRouter.delete("/:id", colectionController.remove);
