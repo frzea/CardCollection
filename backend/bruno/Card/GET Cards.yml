@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: http://localhost:4000/cards?collectionId=1&_sort=number&_order=asc
+  url: http://localhost:4000/cards?collectionId=6&_sort=number&_order=asc
   params:
     - name: collectionId
-      value: "1"
+      value: "6"
       type: query
     - name: _sort
       value: number

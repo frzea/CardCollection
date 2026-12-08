@@ -5,7 +5,10 @@ info:
 
 http:
   method: POST
-  url: http://localhost:4000/c
+  url: http://localhost:4000/cards
+  body:
+    type: json
+    data: '{"collectionId":"6","image":"a","number":100}'
   auth: inherit
 
 settings:
