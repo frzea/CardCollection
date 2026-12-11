@@ -15,7 +15,7 @@ function authResponse(row: User) {
   return { accessToken: signAccessToken(row), user: toUserDto(row) };
 }
 
-export async function registe({ login, name, password }: RegisterInput) {
+export async function register({ login, name, password }: RegisterInput) {
   const passwordHash = await bcrypt.hash(password, 10);
 
   try {

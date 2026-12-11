@@ -1,14 +1,11 @@
 import { Router } from "express";
 import * as colectionController from "../controllers/collection.controller.js";
+import { requireAdmin } from "../middleware/auth.js";
 
 export const collectionRouter = Router();
 
 collectionRouter.get("/", colectionController.list);
-
 collectionRouter.get("/:id", colectionController.getOne);
-
-collectionRouter.post("/", colectionController.create);
-
-collectionRouter.patch("/:id", colectionController.update);
-
-collectionRouter.delete("/:id", colectionController.remove);
+collectionRouter.post("/", requireAdmin, colectionController.create);
+collectionRouter.patch("/:id", requireAdmin, colectionController.update);
+collectionRouter.delete("/:id", requireAdmin, colectionController.remove);
