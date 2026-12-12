@@ -6,7 +6,9 @@ info:
 http:
   method: GET
   url: http://localhost:4000/manhwa
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{userToken}}"
 
 settings:
   encodeUrl: true

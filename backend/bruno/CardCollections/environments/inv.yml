@@ -1,0 +1,12 @@
+name: inv
+variables:
+  - name: userToken
+    value: '"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwicm9sZSI6MiwiaWF0IjoxNzk3MDk0NDcwLCJleHAiOjE3OTc2OTkyNzB9.atHepOw0Deq_XDJXfgv7OshIbIWjwoB58cUTAztf5cc"'
+  - name: adminToken
+    value: ""
+  - secret: true
+    name: userToken
+    description: ""
+  - secret: true
+    name: adminToken
+    description: ""

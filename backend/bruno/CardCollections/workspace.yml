@@ -1,0 +1,16 @@
+opencollection: 1.0.0
+info:
+  name: "CardCollections"
+  type: workspace
+
+collections:
+  - name: "Manhwa"
+    path: "Manhwa"
+  - name: "Collection"
+    path: "Collections"
+  - name: "CardCollection"
+    path: "Card"
+
+specs:
+
+docs: ''

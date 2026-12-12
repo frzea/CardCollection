@@ -1,3 +1,4 @@
+import bcrypt from "bcryptjs";
 import { prisma } from "../src/db/index.js";
 
 // ---------- 1. Роли: нужны всегда ----------
@@ -17,13 +18,21 @@ console.log("Роли готовы");
 
 // ---------- 2. Тестовые данные для разработки ----------
 
-// Пароль пока заглушка. Настоящие хэши появятся на шаге 7 (auth).
+// Тестовые пользователи. Пароли только для разработки!
+// update тоже меняет хэш: так seed починит старую заглушку "not-a-real-hash"
+const testPassword = await bcrypt.hash("test123", 10);
 const user = await prisma.user.upsert({
   where: { login: "test" },
-  update: {},
-  create: { login: "test", name: "Test User", passwordHash: "not-a-real-hash" },
+  update: { passwordHash: testPassword },
+  create: { login: "test", name: "Test User", passwordHash: testPassword },
 });
 
+const adminPassword = await bcrypt.hash("admin123", 10);
+await prisma.user.upsert({
+  where: { login: "admin" },
+  update: { passwordHash: adminPassword, roleId: 1 },
+  create: { login: "admin", name: "Admin", passwordHash: adminPassword, roleId: 1 },
+});
 // Создаёт манхву + одну коллекцию + карточки. Если что-то уже есть, не дублирует.
 async function seedManhwa(title: string, collectionTitle: string, cardsTotal: number) {
   let manhwa = await prisma.manhwa.findFirst({
