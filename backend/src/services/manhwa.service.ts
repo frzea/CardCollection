@@ -5,7 +5,7 @@ import { FOREIGN_KEY_VIOLATION, isPrismaError, RECORD_NOT_FOUND, UNIQUE_VIOLATIO
 import { CreateManhwaInput, UpdateManhwaInput } from "../schemas/manhwa.js";
 
 // строка из базы → объект для приложения
-function toDto(row: Manhwa) {
+export function toDto(row: Manhwa) {
   return {
     id: row.id,
     title: { romaji: row.titleRomaji, english: row.titleEnglish },

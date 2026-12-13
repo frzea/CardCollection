@@ -5,7 +5,10 @@ info:
 
 http:
   method: POST
-  url: ""
+  url: http://localhost:4000/auth/register
+  body:
+    type: json
+    data: '{"login":"Dima_1","name":"Dima","password":"secret1","role":1}'
   auth: inherit
 
 settings:
