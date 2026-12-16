@@ -2,6 +2,7 @@ import { prisma } from "../db/index.js";
 import type { Prisma } from "../generated/prisma/client.js";
 import { HttpError } from "../lib/http-error.js";
 import { FOREIGN_KEY_VIOLATION, isPrismaError } from "../lib/prisma-error.js";
+import { toDto as toManhwaDto } from "./manhwa.service.js";
 
 // Что подтянуть вместе со строкой user_cards: коллекцию и манхву карточки (одним запросом)
 const withCardInfo = {
@@ -61,4 +62,32 @@ export async function removeCard(userId: number, cardId: number) {
   });
   if (deleted.count === 0) throw new HttpError(404, "You don't have this cerd");
   return null;
+}
+
+export async function listMyManhwas(userId: number) {
+  const progress = await prisma.$queryRaw<{ manhwaId: number; owned: number; total: number }[]>`
+      SELECT col.manhwa_id                AS "manhwaId",
+           COUNT(uc.id)::int            AS owned,
+           (SELECT COALESCE(SUM(c2.cards_total), 0)::int
+              FROM collections c2
+             WHERE c2.manhwa_id = col.manhwa_id) AS total
+    FROM user_cards uc
+    JOIN cards c         ON c.id = uc.card_id
+    JOIN collections col ON col.id = c.collection_id
+    WHERE uc.user_id = ${userId}
+    GROUP BY col.manhwa_id
+  `;
+  if (progress.length === 0) return [];
+
+  const manhwas = await prisma.manhwa.findMany({
+    where: { id: { in: progress.map((p) => p.manhwaId) } },
+    orderBy: { titleRomaji: "asc" },
+  });
+
+  const byId = new Map(progress.map((p) => [p.manhwaId, p]));
+
+  return manhwas.map((m) => {
+    const p = byId.get(m.id)!;
+    return { ...toManhwaDto(m), owned: p.owned, total: p.total };
+  });
 }
