@@ -4,7 +4,7 @@ import { cardIdParamSchema } from "../schemas/me.js";
 import * as meService from "../services/me.service.js";
 
 export async function listCards(req: Request, res: Response) {
-  res.json(await meService.listMyManhwas(currentUser(req).id));
+  res.json(await meService.listMyCards(currentUser(req).id));
 }
 
 export async function addCard(req: Request, res: Response) {

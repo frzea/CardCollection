@@ -16,7 +16,9 @@ http:
     - name: _order
       value: asc
       type: query
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{userToken}}"
 
 settings:
   encodeUrl: true

@@ -23,6 +23,16 @@ function toDto(row: UserCardRow) {
   };
 }
 
+// GET /userCards — все мои карточки
+export async function listMyCards(userId: number) {
+  const rows = await prisma.userCard.findMany({
+    where: { userId },
+    include: withCardInfo,
+    orderBy: { cardId: "asc" },
+  });
+  return rows.map(toDto);
+}
+
 export async function addCard(userId: number, cardId: number) {
   try {
     await prisma.userCard.upsert({
