@@ -5,8 +5,10 @@ info:
 
 http:
   method: DELETE
-  url: ""
-  auth: inherit
+  url: http://localhost:4000/me/cards/6
+  auth:
+    type: bearer
+    token: "{{userToken}}"
 
 settings:
   encodeUrl: true
