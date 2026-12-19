@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import multer from "multer";
 import { z } from "zod";
 import { HttpError } from "../lib/http-error.js";
 
@@ -13,6 +14,14 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     res.status(400).json({ error: err.issues[0].message, field: err.issues[0].path });
     return;
   }
+
+  // Ошибки загрузки файла: слишком большой, не то поле формы и т.п.
+  if (err instanceof multer.MulterError) {
+    const message = err.code === "LIMIT_FILE_SIZE" ? "File is too large (max 5 MB)" : err.message;
+    res.status(400).json({ error: message, field: "file" });
+    return;
+  }
+
   console.error(err); // неожиданная ошибка — в лог, клиенту без подробностей
   res.status(500).json({ error: "Internal server error" });
 }
