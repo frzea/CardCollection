@@ -27,7 +27,7 @@ export default function CollectionPage() {
   const ownedOnly = isMine && !showAll;
   const { theme, colorScheme } = useTheme();
   const style = useMemo(() => createStyles(theme), [theme]);
-  const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
+  const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
   const { data: collectionInfo } = useCollectionById(collectionId);
   const { data: collctionCards, isPaused, error, refetch } = useCollectionCards(collectionId);
   const maxCards = collectionInfo?.cards ?? 0;
@@ -40,7 +40,7 @@ export default function CollectionPage() {
   const { isRefreshing, onRefresh } = useRefresh(() => Promise.all([refetch(), refetchUserCards()]));
 
   const userCardByCardId = useMemo(
-    () => new Map(userCards.filter((item) => item.collectionId === collectionId).map((item) => [item.cardId, item])),
+    () => new Map(userCards.filter((item) => item.collectionId === Number(collectionId)).map((item) => [item.cardId, item])),
     [userCards, collectionId],
   );
   const selectedCard = (collctionCards ?? []).find((c) => c.id === selectedCardId) ?? null;

@@ -7,12 +7,12 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { createStyles } from "./style";
 
 type CardProps = {
-  id: string;
+  id: number; // было string
   image: string;
   numColumn: number;
   owned: boolean;
   count: number;
-  onPress: (id: string) => void;
+  onPress: (id: number) => void; // было (id: string)
 };
 
 export function Card({ id, image, numColumn, owned, count, onPress }: CardProps) {

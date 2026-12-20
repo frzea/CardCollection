@@ -14,7 +14,7 @@ interface User {
 }
 
 interface Manhwa {
-  id: string;
+  id: number; // было string
   title: Title;
   description: string;
   coverImage: CoverImage;
@@ -29,28 +29,28 @@ type MyManhwa = Manhwa & {
 };
 
 interface Cards {
-  id: string;
-  collectionId: string;
+  id: number; // было string
+  collectionId: number; // было string
   number: number;
   image: string;
 }
 
 interface Collections {
-  id: string;
-  manhwaId: string;
+  id: number; // было string
+  manhwaId: number; // было string
   releaseDate: string; // ГГГГ-ММ-ДД, по нему сортируются коллекции
   title: string;
   description: string;
   cards: number;
-  image: string;
+  image: string | null; // было string: у коллекции может не быть картинки
 }
 
 interface UserCard {
   id: number;
-  collectionId: string;
-  manhwaId: string;
+  collectionId: number; // было string
+  manhwaId: number; // было string
   userId: number;
-  cardId: string;
+  cardId: number; // было string
   count: number;
 }
 

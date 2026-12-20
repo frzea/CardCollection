@@ -42,7 +42,7 @@ export default function NewCollection() {
       }
 
       await addCollection.mutateAsync({
-        manhwaId: manhwaId,
+        manhwaId: Number(manhwaId), // было manhwaId
         title: data.title,
         cards: data.cards,
         releaseDate: data.releaseDate,

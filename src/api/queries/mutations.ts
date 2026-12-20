@@ -8,7 +8,7 @@ import { Alert } from "react-native";
 export function useAddUserCard() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (cardId: string) => apiPOST<UserCard>(`me/cards/${cardId}`, {}),
+    mutationFn: (cardId: number) => apiPOST<UserCard>(`me/cards/${cardId}`, {}),
     onSuccess: () =>
       Promise.all([queryClient.invalidateQueries({ queryKey: ["userCards"] }), queryClient.invalidateQueries({ queryKey: ["myManhwas"] })]),
     onError: () => Alert.alert("Ошибка", "Не удалось добавить карточку"),
@@ -18,7 +18,7 @@ export function useAddUserCard() {
 export function useRemoveUserCard() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (cardId: string) => apiDELETE(`me/cards/${cardId}`),
+    mutationFn: (cardId: number) => apiDELETE(`me/cards/${cardId}`),
     onSuccess: () =>
       Promise.all([queryClient.invalidateQueries({ queryKey: ["userCards"] }), queryClient.invalidateQueries({ queryKey: ["myManhwas"] })]),
     onError: () => Alert.alert("Ошибка", "Не удалось удалить карточку"),
