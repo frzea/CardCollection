@@ -52,7 +52,7 @@ export async function createCollections(data: CreateCollectionInput) {
     });
     return toDto(row);
   } catch (err) {
-    if (isPrismaError(err, FOREIGN_KEY_VIOLATION)) throw new HttpError(409, "Manhwa not found", "manhaId");
+    if (isPrismaError(err, FOREIGN_KEY_VIOLATION)) throw new HttpError(400, "Manhwa not found", "manhwaId");
     throw err;
   }
 }

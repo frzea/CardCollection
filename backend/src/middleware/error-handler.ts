@@ -11,7 +11,8 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
   }
 
   if (err instanceof z.ZodError) {
-    res.status(400).json({ error: err.issues[0].message, field: err.issues[0].path });
+    const issue = err.issues[0];
+    res.status(400).json({ error: issue.message, field: issue.path[0] });
     return;
   }
 

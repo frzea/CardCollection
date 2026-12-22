@@ -41,7 +41,7 @@ export async function addCard(userId: number, cardId: number) {
       update: { count: { increment: 1 } },
     });
   } catch (err) {
-    if (isPrismaError(err, FOREIGN_KEY_VIOLATION)) throw new HttpError(404, "Card not find");
+    if (isPrismaError(err, FOREIGN_KEY_VIOLATION)) throw new HttpError(404, "Card not found");
     throw err;
   }
 
@@ -70,7 +70,7 @@ export async function removeCard(userId: number, cardId: number) {
   const deleted = await prisma.userCard.deleteMany({
     where: { userId, cardId, count: 1 },
   });
-  if (deleted.count === 0) throw new HttpError(404, "You don't have this cerd");
+  if (deleted.count === 0) throw new HttpError(404, "You don't have this card");
   return null;
 }
 
