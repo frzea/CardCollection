@@ -19,5 +19,5 @@ export async function me(req: Request, res: Response) {
 
 // Сервер пока ничего не хранит о входах — просто подтверждаем. Сессии будут на шаге 7
 export async function logout(_req: Request, res: Response) {
-  res.status(204);
+  res.sendStatus(204);
 }
