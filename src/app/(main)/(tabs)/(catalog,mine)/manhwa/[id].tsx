@@ -6,7 +6,6 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useMemo } from "react";
 import { View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 export { ErrorScreen as ErrorBoundary } from "@/components/error-screen/error-screen";
 
@@ -21,7 +20,7 @@ export default function ManhwaDetailScreen() {
       <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
       <Stack.Screen
         options={{
-          title: data?.title.english ?? "Manhwa.420",
+          title: data?.title.romaji ?? "Manhwa.420",
           headerTitleAlign: "center",
           headerStyle: {
             backgroundColor: theme.searchInput.background,
@@ -29,11 +28,9 @@ export default function ManhwaDetailScreen() {
           headerTintColor: theme.text,
         }}
       />
-      <SafeAreaView style={style.searcView} edges={["bottom"]}>
-        <View style={style.content}>
-          <CollectionsList manhwaId={manhwaId} />
-        </View>
-      </SafeAreaView>
+      <View style={style.content}>
+        <CollectionsList manhwaId={manhwaId} />
+      </View>
     </>
   );
 }

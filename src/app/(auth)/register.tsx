@@ -27,7 +27,7 @@ export default function Register() {
       if (err instanceof ApiError && (err.status === 400 || err.status === 409)) {
         const body = err.body as { error?: string; field?: "login" | "name" | "password" };
         if (body?.field) {
-          setError(body.field, { message: err.status === 409 ? "Логин уже занят" : body.error });
+          setError(body.field, { message: body.error });
           return;
         }
       }

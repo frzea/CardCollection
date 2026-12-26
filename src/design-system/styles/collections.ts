@@ -4,16 +4,11 @@ import { StyleSheet } from "react-native";
 
 export const createStyles = (theme: Theme) =>
   StyleSheet.create({
-    searcView: {
-      flex: 1,
-      flexDirection: "column",
-      backgroundColor: theme.background,
-    },
     content: {
       flex: 1,
       paddingHorizontal: spacing.md,
-      paddingTop: spacing.xl,
       gap: gaps.xm,
+      backgroundColor: /*theme.background*/ "blue",
     },
     modalBgContainer: {
       flex: 1,

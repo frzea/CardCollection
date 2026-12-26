@@ -10,6 +10,7 @@ export const createStyles = (theme: Theme) =>
       position: "relative",
       borderRadius: 12,
       justifyContent: "flex-end",
+      marginTop: spacing.xl,
     },
     coverPlaceholder: {
       borderWidth: 2,

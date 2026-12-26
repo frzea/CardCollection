@@ -11,7 +11,7 @@ export const createStyles = (theme: Theme) =>
       flex: 1,
       justifyContent: "center",
       alignItems: "center",
-      //backgroundColor: "#09996e",
+      backgroundColor: "#09996e",
       borderRadius: 8,
       overflow: "hidden",
     },

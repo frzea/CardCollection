@@ -6,6 +6,7 @@ export const createStyles = (theme: Theme) =>
   StyleSheet.create({
     flatList: {
       gap: 12,
+      paddingBottom: 10,
     },
     card: {
       flexDirection: "row",

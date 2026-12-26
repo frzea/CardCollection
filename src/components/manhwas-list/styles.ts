@@ -29,6 +29,8 @@ export const createStyles = (theme: Theme) =>
     },
     coverPlaceholder: {
       flex: 1,
+      height: "100%",
+      aspectRatio: 2 / 3,
       borderWidth: 2,
       borderStyle: "dashed",
       borderColor: theme.iconColor,
