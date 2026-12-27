@@ -2,7 +2,5 @@ name: inv
 variables:
   - secret: true
     name: userToken
-    description: ""
   - secret: true
-    name: adminToken
-    description: ""
+    name: userRefresh
