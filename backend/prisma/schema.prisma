@@ -24,6 +24,7 @@ model User {
   createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
   role         Role       @relation(fields: [roleId], references: [id])
   userCards    UserCard[]
+  sessions     Session[]
 
   @@map("users")
 }
@@ -81,4 +82,19 @@ model UserCard {
   @@unique([userId, cardId])
   @@index([cardId])
   @@map("user_cards")
+}
+
+model Session {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     Int       @map("user_id")
+  tokenHash  String    @map("token_hash")
+  device     String?
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  lastUsedAt DateTime  @default(now()) @map("last_used_at") @db.Timestamptz(6)
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(6)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
 }

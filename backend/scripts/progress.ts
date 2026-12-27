@@ -1,5 +1,5 @@
 import { prisma } from "../src/db/index.js";
-import { getProgress } from "../src/services/progress.servise.js";
+import { getProgress } from "../src/services/progress.service.js";
 
 const user = await prisma.user.findUnique({ where: { login: "test" } });
 if (!user) {
