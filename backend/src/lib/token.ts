@@ -47,7 +47,7 @@ export function buildRefreshToken(sessionId: string, secret: string) {
 }
 
 // "<uuid>.<секрет>" → части, или null, если формат не тот
-export function parceRefreshToken(token: string): { sessionId: string; secret: string } | null {
+export function parseRefreshToken(token: string): { sessionId: string; secret: string } | null {
   const [sessionId, secret, ...rest] = token.split(".");
   if (rest.length > 0 || !secret || !z.ulid().safeParse(sessionId).success) return null;
   return { sessionId, secret };
