@@ -10,6 +10,8 @@ collections:
     path: "Collections"
   - name: "CardCollection"
     path: "Card"
+  - name: "Login"
+    path: "Login"
 
 specs:
 
